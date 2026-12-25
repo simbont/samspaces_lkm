@@ -38,7 +38,7 @@ jobs:
         env:
           KMSDK_TOKEN: ${{ secrets.KMSDK_TOKEN }}
         run: |
-          git config --global url."https://x-access-token:${KMSDK_TOKEN}@github.com/".insteadOf "git@github.com:"
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
           scripts/fetch-deps.sh
 
       - name: Build ${{ matrix.target.kmi }}
