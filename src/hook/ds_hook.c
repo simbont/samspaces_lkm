@@ -486,7 +486,7 @@ bool ds_hook_degrade_enabled(void)
 bool ds_hook_enter(struct ds_hook *h)
 {
 	unsigned long flags;
-	void *old;
+	//void *old;
 	bool ok = false;
 
 	if (!h || READ_ONCE(h->route) != DS_HOOK_KPROBE || !READ_ONCE(h->live))
@@ -498,9 +498,8 @@ bool ds_hook_enter(struct ds_hook *h)
 
 	xa_lock_irqsave(&h->hook.tasks, flags);
 	if (!xa_load(&h->hook.tasks, (unsigned long)current)) {
-		old = __xa_store(&h->hook.tasks, (unsigned long)current,
-				 &h->hook, GFP_ATOMIC);
-		ok = !xa_is_err(old);
+		ok = !__xa_insert(&h->hook.tasks, (unsigned long)current,
+		  &h->hook, GFP_ATOMIC);
 	}
 	xa_unlock_irqrestore(&h->hook.tasks, flags);
 	return ok;
